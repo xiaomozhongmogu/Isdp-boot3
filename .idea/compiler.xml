@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="mis-common" />
+        <module name="mis-pos" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="edu.scau.mis.common" target="21" />
+      <module name="edu.scau.mis.pos" target="21" />
+      <module name="edu.scau.mis.web" target="21" />
+    </bytecodeTargetLevel>
+  </component>
+</project>
