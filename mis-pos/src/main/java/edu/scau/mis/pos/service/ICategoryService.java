@@ -9,4 +9,10 @@ public interface ICategoryService {
     Category getCategoryById(Long categoryId);
 
     List<Category> getAllCategories();
+
+    int addCategory(Category category);
+
+    int deleteCategory(Long categoryId);
+
+    int update(Category category);
 }

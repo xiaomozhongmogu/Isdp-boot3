@@ -1,11 +1,11 @@
 package edu.scau.mis.web.controller;
 
+import edu.scau.mis.common.web.domain.ApiResult;
 import edu.scau.mis.pos.domain.Category;
 import edu.scau.mis.pos.service.ICategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
 import java.util.List;
 
 @RestController
@@ -16,35 +16,40 @@ public class CategoryController {
     private ICategoryService categoryService;
 
     @GetMapping("/{categoryId}")
-    public Category getById(@PathVariable("categoryId") Long categoryId) {
-        return categoryService.getCategoryById(categoryId);
+    public ApiResult<Category> getById(@PathVariable("categoryId") Long categoryId) {
+        Category category = categoryService.getCategoryById(categoryId);
+        return category == null ? ApiResult.noContent() : ApiResult.success(category);
     }
 
     @GetMapping("/listAll")
-    public List<Category> listAll()
-    {
-        return categoryService.getAllCategories();
+    public ApiResult<List<Category>> listAll() {
+        List<Category> categories = categoryService.getAllCategories();
+        return categories == null ? ApiResult.noContent() : ApiResult.success(categories);
     }
 
     @PostMapping("/add")
-    public Category add(
+    public ApiResult<Category> add(
             @RequestParam("categoryId") Long categoryId,
             @RequestParam("categoryName") String categoryName )
     {
-        return new Category(categoryId,0L,categoryName);
+        Category category = new Category(categoryId, 0L, categoryName);
+        int rows = categoryService.addCategory(category);
+        return rows > 0 ? ApiResult.created(category) : ApiResult.fail("添加类别失败");
+//        return new Category(categoryId, 0L, categoryName);
     }
 
+
     @PutMapping("/update")
-    public Category update(@RequestBody Category category)
+    public ApiResult<Category> update(@RequestBody Category category)
     {
-        return category;
+        int rows = categoryService.update(category);
+        return rows > 0 ? ApiResult.created(category) : ApiResult.fail("更新类别失败");
+//        return category;
     }
 
     @DeleteMapping("/delete/{categoryId}")
-    public HashMap<String, Object> delete(@PathVariable("categoryId") Long categoryId)
-    {
-        HashMap<String, Object> result = new HashMap<>();
-        result.put("data", categoryId);
-        return result;
+    public ApiResult<Integer> delete(@PathVariable("categoryId") Long categoryId) {
+        int rows = categoryService.deleteCategory(categoryId);
+        return rows > 0 ? ApiResult.success(rows) : ApiResult.noContent();
     }
 }
